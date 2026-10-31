@@ -14,7 +14,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class PendingRefreshRegressionTests {
-    @GameTest
+    @GameTest(padding = 32)
     public void workerUnloadsCancelOnlyMatchingRefreshes(GameTestHelper helper) throws Exception {
         HarderWardensConfig previous = HarderWardensMod.CONFIG;
         List<Warden> wardens = new ArrayList<>();
@@ -59,7 +59,7 @@ public class PendingRefreshRegressionTests {
                 for (int i = 0; i < wardens.size(); i++) {
                     float expected = i % 2 == 0 ? 321 : 1000;
                     helper.assertTrue(wardens.get(i).getHealth() == expected,
-                            "Matching unload cancels refresh; stale same-UUID unload preserves newer refresh");
+                            "Warden " + i + ": expected " + expected + ", got " + wardens.get(i).getHealth());
                 }
                 helper.succeed();
             } finally {

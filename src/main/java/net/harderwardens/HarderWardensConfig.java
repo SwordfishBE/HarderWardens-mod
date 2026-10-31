@@ -167,7 +167,7 @@ public class HarderWardensConfig {
                   // Only used when difficulty is CUSTOM.
                   "customHealth": %s,
 
-                  // Multiplies the Warden's base attack damage.
+                  // Multiplies the Warden's melee and sonic attack damage.
                   // Only used when difficulty is CUSTOM.
                   "customDamageMultiplier": %s,
 

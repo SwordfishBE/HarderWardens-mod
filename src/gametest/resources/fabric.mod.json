@@ -7,7 +7,8 @@
   "entrypoints": {
     "fabric-gametest": [
       "net.harderwardens.WardenRegressionTests",
-      "net.harderwardens.PendingRefreshRegressionTests"
+      "net.harderwardens.PendingRefreshRegressionTests",
+      "net.harderwardens.SonicDamageRegressionTests"
     ]
   }
 }

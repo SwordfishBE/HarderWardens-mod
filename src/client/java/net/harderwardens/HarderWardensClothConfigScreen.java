@@ -48,7 +48,7 @@ final class HarderWardensClothConfigScreen {
                 .setDefaultValue(1.5)
                 .setMin(0.1)
                 .setMax(100.0)
-                .setTooltip(Component.literal("Attack damage multiplier when difficulty is CUSTOM."))
+                .setTooltip(Component.literal("Melee and sonic damage multiplier when difficulty is CUSTOM. Applies to newly spawned Wardens."))
                 .setSaveConsumer(value -> config.customDamageMultiplier = value)
                 .build());
 

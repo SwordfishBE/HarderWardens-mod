@@ -3,7 +3,8 @@
   "package": "net.harderwardens.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "MonsterMixin"
+    "MonsterMixin",
+    "SonicBoomMixin"
   ],
   "injectors": {
     "defaultRequire": 1
