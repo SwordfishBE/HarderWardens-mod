@@ -46,8 +46,10 @@ dependencies {
 	compileOnly("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") {
 		exclude group: "net.fabricmc.fabric-api"
 	}
-	localRuntime("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") {
-		exclude group: "net.fabricmc.fabric-api"
+	if (!project.hasProperty('withoutCloth')) {
+		localRuntime("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") {
+			exclude group: "net.fabricmc.fabric-api"
+		}
 	}
 }
 
@@ -55,13 +57,30 @@ tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
 
-if (providers.gradleProperty('gameTests').isPresent()) {
+if (project.hasProperty('gameTests') || project.hasProperty('clientTests')) {
     fabricApi.configureTests {
         createSourceSet = true
         modId = 'harder_wardens_tests'
         enableGameTests = true
-        enableClientGameTests = false
+        enableClientGameTests = project.hasProperty('clientTests')
         eula = false
+    }
+    if (project.hasProperty('clientTests')) {
+        sourceSets.gametest.java.srcDir('src/clientTest/java')
+        sourceSets.gametest.compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+        sourceSets.gametest.runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+    }
+    tasks.named('processGametestResources') {
+        inputs.property('clientTests', project.hasProperty('clientTests'))
+        if (project.hasProperty('clientTests')) {
+            doLast {
+                def metadata = new File(destinationDir, 'fabric.mod.json')
+                def json = new groovy.json.JsonSlurper().parse(metadata)
+                json.environment = '*'
+                json.entrypoints['fabric-client-gametest'] = ['net.harderwardens.ClothNoticeClientTest']
+                metadata.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+            }
+        }
     }
 }
 
