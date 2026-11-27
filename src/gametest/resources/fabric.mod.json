@@ -8,7 +8,8 @@
     "fabric-gametest": [
       "net.harderwardens.WardenRegressionTests",
       "net.harderwardens.PendingRefreshRegressionTests",
-      "net.harderwardens.SonicDamageRegressionTests"
+      "net.harderwardens.SonicDamageRegressionTests",
+      "net.harderwardens.CommandPermissionTests"
     ]
   }
 }

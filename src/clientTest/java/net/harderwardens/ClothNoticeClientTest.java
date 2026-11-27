@@ -6,7 +6,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.AlertScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 
 public class ClothNoticeClientTest implements FabricClientGameTest {
     private Screen parent;
@@ -38,7 +39,7 @@ public class ClothNoticeClientTest implements FabricClientGameTest {
             if (!compatible) {
                 Button back = screen.children().stream().filter(Button.class::isInstance)
                         .map(Button.class::cast).findFirst().orElseThrow();
-                back.onPress(new KeyEvent(257, 0, 0));
+                back.onPress(new MouseButtonEvent(back.getX(), back.getY(), new MouseButtonInfo(0, 0)));
                 if (client.gui.screen() != parent) throw new AssertionError("Back must restore the parent screen");
             }
         });
